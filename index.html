@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coritiba SAF · Orçamento 2027 | Case de FP&amp;A</title>
+<meta name="description" content="Projeto independente de FP&A: orçamento 2027 do Coritiba SAF por drivers, três cenários e o case do teto de folha.">
+<style>
+  :root {
+    --surface-0: #f6f7f5;
+    --surface-1: #ffffff;
+    --text-primary: #191919;
+    --text-secondary: #5f5f5f;
+    --rule: #e2e4e0;
+    --grid: #ececea;
+    --brand: #00543c;
+    --brand-soft: #e7f0ec;
+    --series-1: #257de0;
+    --series-2: #f47230;
+    --loss-1: #fde6e1; --loss-2: #f9c3b6; --loss-3: #f19882; --loss-4: #e06a52; --loss-5: #c0412b;
+    --gain: #d9eedd;
+    --warn-bg: #fff6e0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--text-primary); background: var(--surface-0); }
+  a { color: var(--brand); }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 20px; }
+  header.hero { background: var(--brand); color: #fff; padding: 48px 0 40px; }
+  .hero .kicker { text-transform: uppercase; letter-spacing: .08em; font-size: 13px; opacity: .85; margin: 0 0 8px; }
+  .hero h1 { font-size: clamp(28px, 4.4vw, 44px); line-height: 1.12; margin: 0 0 12px; }
+  .hero p.lead { font-size: 18px; max-width: 760px; margin: 0 0 22px; opacity: .95; }
+  .btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 16px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #fff; color: var(--brand); }
+  .btn.ghost { border: 1px solid rgba(255,255,255,.6); color: #fff; }
+  .disclaimer { font-size: 13px; opacity: .8; margin-top: 18px; }
+  section { padding: 44px 0 8px; }
+  h2 { font-size: 26px; margin: 0 0 6px; color: var(--brand); }
+  h2 .num { color: var(--text-secondary); font-weight: 500; margin-right: 6px; }
+  .sub { color: var(--text-secondary); margin: 0 0 22px; max-width: 780px; }
+  .card { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 12px; padding: 22px; }
+  .grid2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 20px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 820px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: -26px; position: relative; }
+  @media (max-width: 820px) { .tiles { grid-template-columns: repeat(2, 1fr); } }
+  .tile { background: var(--surface-1); border: 1px solid var(--rule); border-radius: 12px; padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,0,0,.04); }
+  .tile .lab { font-size: 13px; color: var(--text-secondary); }
+  .tile .val { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; margin: 2px 0; }
+  .tile .note { font-size: 12.5px; color: var(--text-secondary); }
+  ul.points { margin: 0; padding-left: 18px; }
+  ul.points li { margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; font-size: 15px; }
+  th, td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--rule); }
+  th:first-child, td:first-child { text-align: left; }
+  thead th { font-size: 13px; color: var(--text-secondary); font-weight: 600; border-bottom: 2px solid var(--rule); }
+  tr.strong td { font-weight: 700; }
+  tr.sep td { border-top: 2px solid var(--rule); }
+  .neg { color: #b3261e; }
+  .driver { border-left: 4px solid var(--brand); padding: 4px 0 4px 14px; margin-bottom: 14px; }
+  .driver b { display: block; }
+  .driver code { font-size: 13.5px; background: var(--brand-soft); padding: 2px 6px; border-radius: 4px; color: #123; white-space: normal; }
+  .case-q { font-size: 20px; font-weight: 600; margin: 0 0 8px; }
+  .answer { background: var(--brand-soft); border-radius: 12px; padding: 18px 20px; margin: 18px 0; }
+  .answer .big { font-size: 30px; font-weight: 800; color: var(--brand); font-variant-numeric: tabular-nums; }
+  .reco { counter-reset: r; list-style: none; padding: 0; margin: 0; }
+  .reco li { counter-increment: r; position: relative; padding-left: 40px; margin-bottom: 14px; }
+  .reco li::before { content: counter(r); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 700; display: grid; place-items: center; font-size: 14px; }
+  .sim { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  @media (max-width: 820px) { .sim { grid-template-columns: 1fr; } }
+  .ctrl { margin-bottom: 14px; }
+  .ctrl label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 600; }
+  .ctrl label span { font-variant-numeric: tabular-nums; color: var(--brand); }
+  .ctrl input[type=range] { width: 100%; accent-color: var(--brand); }
+  .ctrl .hint { font-size: 12.5px; color: var(--text-secondary); }
+  .scen-btns { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+  .scen-btns button { border: 1px solid var(--rule); background: var(--surface-1); padding: 6px 12px; border-radius: 999px; cursor: pointer; font: inherit; font-size: 14px; }
+  .scen-btns button.on { background: var(--brand); color: #fff; border-color: var(--brand); }
+  .out { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .out .tile .val { font-size: 24px; }
+  .meter { margin-top: 16px; }
+  .meter .bar { position: relative; height: 14px; background: var(--grid); border-radius: 7px; overflow: visible; }
+  .meter .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 7px; background: var(--series-1); transition: width .2s; }
+  .meter .lim { position: absolute; top: -5px; bottom: -5px; width: 2px; background: var(--text-primary); }
+  .meter .legend { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; }
+  .status { margin-top: 12px; font-weight: 600; font-size: 14.5px; }
+  .chart svg { display: block; width: 100%; height: auto; }
+  .legend-row { display: flex; gap: 18px; font-size: 13.5px; color: var(--text-secondary); margin-bottom: 6px; flex-wrap: wrap; }
+  .legend-row i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+  .tip { position: fixed; pointer-events: none; background: #191919; color: #fff; font-size: 13px; padding: 6px 9px; border-radius: 6px; opacity: 0; transition: opacity .1s; z-index: 10; font-variant-numeric: tabular-nums; }
+  .heat td { text-align: center; font-size: 13.5px; padding: 7px 4px; border: 2px solid var(--surface-1); color: #3a120b; }
+  .heat th { text-align: center; font-size: 12.5px; }
+  .heat td.rowh { background: none; text-align: left; font-weight: 600; color: var(--text-primary); font-size: 13.5px; white-space: nowrap; }
+  .heat td.base { outline: 2px solid var(--text-primary); outline-offset: -2px; font-weight: 700; }
+  .heat-legend { display: flex; gap: 4px; align-items: center; font-size: 12.5px; color: var(--text-secondary); margin-top: 10px; flex-wrap: wrap; }
+  .heat-legend i { width: 26px; height: 12px; display: inline-block; border-radius: 2px; }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--brand); font-weight: 600; font-size: 14px; }
+  .small { font-size: 14px; color: var(--text-secondary); }
+  footer { margin: 50px 0 0; padding: 26px 0 40px; border-top: 1px solid var(--rule); font-size: 14px; color: var(--text-secondary); }
+  .pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--warn-bg); color: #7a5300; margin-left: 6px; vertical-align: 2px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Case de FP&amp;A · Futebol</p>
+    <h1>Coritiba SAF: orçamento 2027 e o teto de folha</h1>
+    <p class="lead">De volta à Série A e classificado para a Sul-Americana, quanto o Coritiba deve faturar e gastar em 2027? E quanto pode pagar ao elenco sem aumentar o aporte do acionista?</p>
+    <div class="btns">
+      <a class="btn primary" href="Coritiba_FPA_Orcamento_2027.xlsx" download>Baixar o modelo (Excel)</a>
+      <a class="btn ghost" href="#case">Ir para o case 2027</a>
+      <a class="btn ghost" href="#simulador">Abrir o simulador</a>
+    </div>
+    <p class="disclaimer">Projeto independente de portfólio, feito por Riuler Silverio com dados públicos e premissas próprias. Não é material oficial do clube.</p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tiles" id="tiles"></div>
+
+  <!-- 1. PONTO DE PARTIDA -->
+  <section>
+    <h2><span class="num">1</span>De onde o clube parte</h2>
+    <p class="sub">Receita bruta e resultado líquido. 2023 e 2024 vêm da demonstração consolidada e auditada; 2025, do balanço divulgado pela imprensa.</p>
+    <div class="grid2">
+      <div class="card chart">
+        <div class="legend-row"><span><i style="background:var(--series-1)"></i>Receita bruta</span><span><i style="background:var(--series-2)"></i>Resultado líquido</span></div>
+        <div id="chartHist"></div>
+        <p class="small" style="margin:8px 0 0">R$ milhões. 2025 não auditado.<span class="pill">imprensa</span></p>
+      </div>
+      <div class="card">
+        <ul class="points">
+          <li><b>O lucro de 2023 não era operacional.</b> Ele veio da venda de 20% dos direitos comerciais à liga (LFU), por R$ 159,1 mi. Sem esse valor, o ano teria fechado no vermelho.</li>
+          <li><b>A Série B derrubou a TV:</b> de R$ 33,5 mi (2023) para R$ 9,7 mi (2024).</li>
+          <li><b>O torcedor segurou a receita.</b> Os sócios dobraram a receita, de R$ 12,9 mi para R$ 26,2 mi em dois anos.</li>
+          <li><b>2025 dependeu de vender atletas.</b> Foram R$ 41,4 mi, 30% da receita bruta, puxados pela venda de Igor Paixão.</li>
+          <li><b>As despesas administrativas triplicaram</b> com a estruturação da SAF: de R$ 23,6 mi para R$ 81,3 mi.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. COMO O ORÇAMENTO É CONSTRUÍDO -->
+  <section>
+    <h2><span class="num">2</span>Como o orçamento é construído</h2>
+    <p class="sub">Cada linha sai de um driver operacional que a área de negócio reconhece e pode discutir. Não é um percentual sobre o ano anterior.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="driver"><b>TV do Brasileirão (FFU)</b><code>bolo × 85% Série A × (45% ÷ 11 clubes + 30% × fatia por posição + 25% × fatia de audiência) × (1 − 20% cedidos à liga)</code></div>
+        <div class="driver"><b>Sócio-torcedor</b><code>sócios adimplentes × mensalidade × 12</code></div>
+        <div class="driver"><b>Bilheteria e bares</b><code>jogos em casa × público × (% avulso × ticket + gasto por torcedor)</code></div>
+        <div class="driver"><b>Sul-Americana</b><code>(prêmio de grupos + vitórias × US$ 125 mil + mata-mata) × câmbio</code></div>
+        <div class="driver" style="margin-bottom:0"><b>Folha do futebol</b><code>folha mensal × 13 × (1 + encargos), mais 20% de custos ligados ao elenco</code></div>
+      </div>
+      <div class="card">
+        <p style="margin-top:0"><b>O que vem no arquivo Excel</b></p>
+        <ul class="points">
+          <li><b>Premissas</b>: cada número tem fonte ou racional, em três cenários.</li>
+          <li><b>Histórico</b>: DRE gerencial de 2023 a 2025.</li>
+          <li><b>Orçamento</b>: DRE por cenário, com indicadores e necessidade de caixa.</li>
+          <li><b>Mensal</b>: sazonalidade (janelas, 13º salário, calendário) e um exemplo de orçado × realizado, com o efeito volume × preço separado.</li>
+          <li><b>Sensibilidade</b>: posição × venda de atletas e o efeito de ±10% em cada alavanca.</li>
+        </ul>
+        <p class="small" style="margin-bottom:0">Convenção de modelagem: azul é premissa, preto é fórmula, verde é vínculo com outra aba. O arquivo não tem nenhum número calculado digitado à mão.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. CENÁRIOS -->
+  <section>
+    <h2><span class="num">3</span>Três cenários para 2027</h2>
+    <p class="sub">Base = meio de tabela (12º) e eliminação nos playoffs da Sul-Americana. Otimista = briga por vaga continental, com mais investimento. Pessimista = luta contra a queda.</p>
+    <div class="card" style="overflow-x:auto"><table id="tabCen"></table></div>
+    <p class="small">Mesmo no cenário otimista o resultado é negativo. Com a estrutura de custos atual e as obrigações do acordo da SAF (recuperação judicial e repasses, cerca de R$ 34 mi por ano), a operação ainda depende de aporte ou de grandes vendas.</p>
+  </section>
+
+  <!-- 4. CASE -->
+  <section id="case">
+    <h2><span class="num">4</span>Case 2027: quanto dá para gastar com o elenco?</h2>
+    <p class="sub">Em 2025 os acionistas aportaram cerca de R$ 68 mi ao longo do ano (dado da imprensa). Suponha que a diretoria peça um orçamento de 2027 em que o aporte não passe desse valor.</p>
+    <div class="grid2">
+      <div class="card">
+        <p class="case-q">O cenário Base precisa de <span id="caseAporte"></span> de aporte. Para caber em R$ 68 mi, faltam <span id="caseGap"></span>.</p>
+        <p class="small">A folha é a alavanca mais sensível: cada R$ 1 mi a mais por mês custa <span id="caseCusto"></span> por ano, somando encargos e custos ligados ao elenco. Há dois caminhos puros:</p>
+        <div class="answer">
+          <div>Teto de folha fixa</div>
+          <div class="big" id="caseTeto"></div>
+          <div class="small">por mês, contra R$ 9,0 mi no Base (corte de <span id="caseCorte"></span>)</div>
+          <hr style="border:0;border-top:1px solid #c9dcd3;margin:14px 0">
+          <div>ou: vender atletas no valor de</div>
+          <div class="big" id="caseVenda"></div>
+          <div class="small">no ano, contra R$ 40 mi no Base. Dinheiro que não depende só do clube.</div>
+        </div>
+      </div>
+      <div class="card">
+        <p style="margin-top:0"><b>Recomendação</b></p>
+        <ol class="reco">
+          <li><b>Folha fixa de até <span class="rTeto"></span> por mês.</b> Isso garante o aporte de R$ 68 mi mesmo sem vendas acima do Base.</li>
+          <li><b>Até <span id="rVar"></span> por mês de folha variável, paga só com gatilhos de desempenho.</b> Exemplos de gatilho: chegar às quartas da Sul-Americana (+<span id="rSula"></span> de resultado) ou terminar em 7º (+<span id="rPos"></span>). A parte variável se paga com a receita que ela mesma gera.</li>
+          <li><b>Ponto de revisão na janela de julho.</b> Se as vendas do 1º semestre ficarem abaixo do planejado, a reposição do elenco é congelada. Se passarem do Base, o excedente pode ir para reforços.</li>
+          <li><b>Três indicadores no fechamento mensal</b>: folha ÷ receita recorrente (meta ≤ 56%), base de sócios adimplentes e aporte acumulado contra o teto.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SIMULADOR -->
+  <section id="simulador">
+    <h2><span class="num">5</span>Simulador</h2>
+    <p class="sub">Mexa nas alavancas. O cálculo é o mesmo da planilha, com as demais premissas do cenário escolhido.</p>
+    <div class="card">
+      <div class="scen-btns" id="scenBtns"></div>
+      <div class="sim">
+        <div>
+          <div class="ctrl"><label>Folha mensal do futebol profissional <span id="vFolha"></span></label><input type="range" id="iFolha" min="6" max="13" step="0.1"><div class="hint">salários + direito de imagem</div></div>
+          <div class="ctrl"><label>Venda e empréstimo de atletas no ano <span id="vAtl"></span></label><input type="range" id="iAtl" min="0" max="120" step="1"></div>
+          <div class="ctrl"><label>Posição final no Brasileirão <span id="vPos"></span></label><input type="range" id="iPos" min="1" max="20" step="1"><div class="hint">muda a fatia de desempenho da TV</div></div>
+          <div class="ctrl"><label>Sócios adimplentes (média do ano) <span id="vSoc"></span></label><input type="range" id="iSoc" min="20000" max="60000" step="500"></div>
+          <div class="ctrl"><label>Público médio pagante <span id="vPub"></span></label><input type="range" id="iPub" min="12000" max="38000" step="500"></div>
+          <div class="ctrl"><label>Limite de aporte do acionista <span id="vLim"></span></label><input type="range" id="iLim" min="0" max="150" step="1"></div>
+        </div>
+        <div>
+          <div class="out">
+            <div class="tile"><div class="lab">Receita bruta</div><div class="val" id="oBruta"></div></div>
+            <div class="tile"><div class="lab">Resultado líquido</div><div class="val" id="oRes"></div></div>
+            <div class="tile"><div class="lab">Folha ÷ receita recorrente</div><div class="val" id="oKfol"></div></div>
+            <div class="tile"><div class="lab">Teto de folha para o limite</div><div class="val" id="oTeto"></div></div>
+          </div>
+          <div class="meter">
+            <div class="small" style="margin-bottom:6px">Aporte necessário: <b id="oAporte"></b></div>
+            <div class="bar"><div class="fill" id="mFill"></div><div class="lim" id="mLim" title="limite"></div></div>
+            <div class="legend"><span>R$ 0</span><span>traço = limite</span><span>R$ 150 mi</span></div>
+          </div>
+          <div class="status" id="oStatus" role="status"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SENSIBILIDADE -->
+  <section>
+    <h2><span class="num">6</span>Sensibilidade: posição × venda de atletas</h2>
+    <p class="sub">Resultado líquido de 2027 (R$ mi), com as outras premissas do cenário Base. A célula marcada é o cenário Base.</p>
+    <div class="card" style="overflow-x:auto">
+      <table class="heat" id="heat"></table>
+      <div class="heat-legend" id="heatLegend"></div>
+      <p class="small" style="margin-bottom:0">Leitura: subir uma posição na tabela vale cerca de R$ 1,5 mi de TV; vender R$ 20 mi a mais vale quase R$ 20 mi. Do 12º ao 1º lugar, a TV melhora o resultado em cerca de R$ 16 mi; uma venda grande muda mais que isso. A 17ª posição e abaixo significam rebaixamento, que derruba a TV de 2028 para algo como R$ 15 mi.</p>
+    </div>
+  </section>
+
+  <!-- 7. MÉTODO -->
+  <section>
+    <h2><span class="num">7</span>Fontes, premissas e limites</h2>
+    <div class="grid2">
+      <div class="card">
+        <p style="margin-top:0"><b>Fontes</b></p>
+        <ul class="points small">
+          <li>Coxa Participações S.A. (controladora da Coritiba SAF): <a href="https://centraldebalancos.estaleiro.serpro.gov.br/centralbalancos/servicesapi/api/Demonstracao/pdf/261536">demonstrações contábeis consolidadas de 2024 e 2023, auditadas pela BDO</a>, Central de Balanços.</li>
+          <li>Balanço 2025 (imprensa, 30/04/2026): <a href="https://www.umdoisesportes.com.br/coritiba/coritiba-novo-prejuizo-balanco-financeiro-2025/">Um Dois Esportes</a> e <a href="https://www.portaltela.com/esporte/futebol/2026/05/01/coritiba-encerra-2025-no-prejuizo-apesar-de-alto-faturamento/">Portal Tela</a>.</li>
+          <li>TV: <a href="https://www.mktesportivo.com/2026/06/ffu-supera-desconfianca-e-mais-que-dobra-valor-dos-direitos-de-transmissao-da-serie-a/">MKT Esportivo</a> e <a href="https://maquinadoesporte.com.br/futebol/como-fica-a-divisao-de-receitas-entre-ffu-e-libra-na-series-a-do-brasileirao-em-2027/">Máquina do Esporte</a> (regra 45/30/25, divisão 85/15, 11 clubes da FFU na Série A 2027).</li>
+          <li>Sul-Americana: <a href="https://www.band.com.br/esportes/conmebol-anuncia-aumento-da-premiacao-na-libertadores-e-na-sul-americana-202604071406">premiação Conmebol 2026</a>. Campanha 2026: <a href="https://www.umdoisesportes.com.br/coritiba/coritiba-encerra-melhor-brasileirao-ultimos-13-anos/">13º lugar, 47 pontos</a>.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p style="margin-top:0"><b>Limites (o que eu checaria primeiro dentro do clube)</b></p>
+        <ul class="points small">
+          <li>A demonstração oficial de 2025 não foi localizada em fonte pública; 2025 é número de imprensa. As fontes pareciam divergir (R$ 132,8 mi × R$ 138,9 mi), mas é que uma cita a receita líquida e a outra a bruta.</li>
+          <li>As fatias de TV por posição e por audiência são estimativas próprias. O contrato real da FFU define os valores.</li>
+          <li>As obrigações da recuperação judicial entram como valor anual (R$ 34 mi, base 2024), sem cronograma detalhado da dívida.</li>
+          <li>O orçado × realizado do 1º trimestre, no Excel, usa números fictícios, marcados como tal.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Riuler Silverio · Análise de dados e FP&amp;A · <a href="https://github.com/riulersilverio">github.com/riulersilverio</a><br>
+    Projeto independente, sem vínculo com o Coritiba Foot Ball Club ou a Coritiba SAF. Valores em R$ milhões, salvo indicação.
+  </footer>
+</div>
+
+<div class="tip" id="tip"></div>
+<script src="modelo.js"></script>
+<script>
+const fmt = (v, d = 1) => (v < 0 ? "−" : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + " mi";
+const num = (v, d = 1) => { if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return (v < 0 ? "(" : "") + Math.abs(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + (v < 0 ? ")" : ""); };
+const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 34) + "px"; }
+function hideTip() { tip.style.opacity = 0; }
+
+const B = calcular(premissas("base"));
+
+// Tiles
+document.getElementById("tiles").innerHTML = [
+  ["Receita bruta 2027 (Base)", fmt(B.bruta, 0), "vs R$ 139 mi em 2025"],
+  ["Resultado líquido (Base)", fmt(B.res, 0), "vs −R$ 114 mi em 2025"],
+  ["Aporte necessário (Base)", fmt(B.aporte, 0), "aporte de 2025: ~R$ 68 mi"],
+  ["Teto de folha para aporte de R$ 68 mi", fmt(tetoFolha(premissas("base"), 68)) + "/mês", "Base prevê R$ 9,0 mi/mês"],
+].map(([l, v, n]) => `<div class="tile"><div class="lab">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`).join("");
+
+// Gráfico histórico (barras agrupadas, um eixo)
+(function () {
+  const anos = ["2023", "2024", "2025*"], rec = [70.6, 91.7, 138.9], res = [34.8, -139.2, -113.9];
+  const W = 560, H = 300, m = { l: 44, r: 10, t: 14, b: 30 };
+  const ymin = -150, ymax = 150, y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
+  const gw = (W - m.l - m.r) / 3, bw = 34, gap = 2;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita bruta e resultado líquido 2023 a 2025">`;
+  for (let v = -150; v <= 150; v += 50) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#999" : "var(--grid)"}" stroke-width="${v === 0 ? 1 : 1}"/>`;
+    s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}</text>`;
+  }
+  anos.forEach((a, i) => {
+    const cx = m.l + gw * i + gw / 2;
+    [[rec[i], "var(--series-1)", "Receita bruta"], [res[i], "var(--series-2)", "Resultado líquido"]].forEach(([v, c, nm], j) => {
+      const x = cx - bw - gap / 2 + j * (bw + gap), y0 = y(0), y1 = y(v);
+      const top = Math.min(y0, y1), h = Math.abs(y1 - y0);
+      const r = Math.min(4, h);
+      // barra com cantos arredondados só na ponta de dados
+      const path = v >= 0
+        ? `M${x},${y0} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${y0} Z`
+        : `M${x},${y0} V${top + h - r} Q${x},${top + h} ${x + r},${top + h} H${x + bw - r} Q${x + bw},${top + h} ${x + bw},${top + h - r} V${y0} Z`;
+      s += `<path d="${path}" fill="${c}" data-t="${a.replace("*", "")} · ${nm}: ${fmt(v)}"/>`;
+      s += `<rect x="${x - 4}" y="${Math.min(top, y0) - 6}" width="${bw + 8}" height="${h + 12}" fill="transparent" data-t="${a.replace("*", "")} · ${nm}: ${fmt(v)}"/>`;
+      s += `<text x="${x + bw / 2}" y="${v >= 0 ? top - 5 : top + h + 13}" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">${num(v)}</text>`;
+    });
+    s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="var(--text-secondary)">${a}</text>`;
+  });
+  s += "</svg>";
+  const el = document.getElementById("chartHist");
+  el.innerHTML = s;
+  el.querySelectorAll("[data-t]").forEach(n => { n.addEventListener("mousemove", e => showTip(e, n.dataset.t)); n.addEventListener("mouseleave", hideTip); });
+})();
+
+// Tabela de cenários
+(function () {
+  const C = ["base", "otim", "pess"].map(c => calcular(premissas(c)));
+  const P = ["base", "otim", "pess"].map(c => premissas(c));
+  const rows = [
+    ["Posição final (premissa)", P.map(p => p.pos + "º"), ""],
+    ["Direitos de TV (FFU)", C.map(r => num(r.tv)), ""],
+    ["Sócio-torcedor", C.map(r => num(r.soc)), ""],
+    ["Patrocínios", C.map(r => num(r.pat)), ""],
+    ["Bilheteria + bares", C.map(r => num(r.bil + r.ab)), ""],
+    ["Copas (Copa do Brasil + Sul-Americana)", C.map(r => num(r.cdb + r.sula)), ""],
+    ["Venda de atletas", C.map(r => num(r.atl)), ""],
+    ["Receita bruta", C.map(r => num(r.bruta)), "strong sep"],
+    ["Folha + custos do elenco", C.map(r => num(r.fol + r.ofu)), ""],
+    ["Despesas gerais e administrativas", C.map(r => num(r.ga)), ""],
+    ["EBITDA", C.map(r => num(r.ebitda)), "strong"],
+    ["Obrigações da SAF (RJ, repasses)", C.map(r => num(r.rj)), ""],
+    ["Resultado líquido", C.map(r => num(r.res)), "strong sep"],
+    ["Folha ÷ receita recorrente", C.map(r => pct(r.kfol)), ""],
+    ["Venda de atletas para empatar", C.map(r => num(r.be)), ""],
+    ["Aporte necessário do acionista", C.map(r => num(r.aporte)), "strong"],
+  ];
+  document.getElementById("tabCen").innerHTML =
+    "<thead><tr><th>R$ milhões</th><th>Base</th><th>Otimista</th><th>Pessimista</th></tr></thead><tbody>" +
+    rows.map(([l, v, cls]) => `<tr class="${cls}"><td>${l}</td>${v.map(x => `<td class="${String(x).startsWith("(") ? "neg" : ""}">${x}</td>`).join("")}</tr>`).join("") +
+    "</tbody>";
+})();
+
+// Case
+(function () {
+  const p = premissas("base"), lim = 68;
+  const teto = tetoFolha(p, lim), venda = vendaParaLimite(p, lim);
+  const sula = calcular(premissas("base", { snv: 4, smm: 1.3 })).res - B.res;
+  const pos7 = calcular(premissas("base", { pos: 7 })).res - B.res;
+  const varMes = (sula + pos7) / B.custoFolha1;
+  document.getElementById("caseAporte").textContent = fmt(B.aporte);
+  document.getElementById("caseGap").textContent = fmt(B.aporte - lim);
+  document.getElementById("caseCusto").textContent = fmt(B.custoFolha1);
+  document.getElementById("caseTeto").textContent = fmt(teto, 1);
+  document.getElementById("caseCorte").textContent = fmt(p.folha - teto, 1) + "/mês, " + pct((p.folha - teto) / p.folha);
+  document.getElementById("caseVenda").textContent = fmt(venda, 0);
+  document.querySelectorAll(".rTeto").forEach(n => n.textContent = fmt(teto, 1));
+  document.getElementById("rVar").textContent = fmt(varMes, 1);
+  document.getElementById("rSula").textContent = fmt(sula, 1);
+  document.getElementById("rPos").textContent = fmt(pos7, 1);
+})();
+
+// Simulador
+(function () {
+  let cen = "base";
+  const ids = { folha: "iFolha", atl: "iAtl", pos: "iPos", soc: "iSoc", pub: "iPub" };
+  const lim = document.getElementById("iLim");
+  const btns = document.getElementById("scenBtns");
+  btns.innerHTML = Object.entries(CENARIOS).map(([k, v]) => `<button data-c="${k}" class="${k === "base" ? "on" : ""}">Partir do ${v.nome}</button>`).join("");
+  function load(c) {
+    cen = c;
+    const p = premissas(c);
+    for (const [k, id] of Object.entries(ids)) document.getElementById(id).value = p[k];
+    btns.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+    update();
+  }
+  function update() {
+    const aj = {};
+    for (const [k, id] of Object.entries(ids)) aj[k] = parseFloat(document.getElementById(id).value);
+    const p = premissas(cen, aj), r = calcular(p), L = parseFloat(lim.value);
+    document.getElementById("vFolha").textContent = fmt(aj.folha) + "/mês";
+    document.getElementById("vAtl").textContent = fmt(aj.atl, 0);
+    document.getElementById("vPos").textContent = aj.pos + "º" + (aj.pos >= 17 ? " (rebaixado)" : "");
+    document.getElementById("vSoc").textContent = aj.soc.toLocaleString("pt-BR");
+    document.getElementById("vPub").textContent = aj.pub.toLocaleString("pt-BR");
+    document.getElementById("vLim").textContent = fmt(L, 0);
+    document.getElementById("oBruta").textContent = fmt(r.bruta);
+    const oRes = document.getElementById("oRes");
+    oRes.textContent = fmt(r.res);
+    oRes.style.color = r.res < 0 ? "#b3261e" : "var(--brand)";
+    document.getElementById("oKfol").textContent = pct(r.kfol);
+    const t = tetoFolha(p, L);
+    document.getElementById("oTeto").textContent = t > 0 ? fmt(t) + "/mês" : "sem folga";
+    document.getElementById("oAporte").textContent = fmt(r.aporte);
+    document.getElementById("mFill").style.width = Math.min(100, r.aporte / 150 * 100) + "%";
+    document.getElementById("mFill").style.background = r.aporte > L ? "var(--series-2)" : "var(--series-1)";
+    document.getElementById("mLim").style.left = Math.min(100, L / 150 * 100) + "%";
+    const st = document.getElementById("oStatus");
+    if (r.aporte <= L) st.innerHTML = `✔ Cabe no limite, com folga de ${fmt(L - r.aporte)}.`;
+    else st.innerHTML = `✖ Passa do limite em ${fmt(r.aporte - L)}. Para caber: folha de até ${fmt(Math.max(0, t))}/mês ou vender ${fmt(vendaParaLimite(p, L), 0)} em atletas.`;
+  }
+  btns.addEventListener("click", e => { if (e.target.dataset.c) load(e.target.dataset.c); });
+  [...Object.values(ids).map(i => document.getElementById(i)), lim].forEach(i => i.addEventListener("input", update));
+  lim.value = 68;
+  load("base");
+})();
+
+// Mapa de calor
+(function () {
+  const pos = [1, 4, 7, 10, 12, 14, 16, 17, 20], vendas = [0, 20, 40, 60, 80, 100, 120];
+  const steps = ["var(--loss-5)", "var(--loss-4)", "var(--loss-3)", "var(--loss-2)", "var(--loss-1)"];
+  const cuts = [-100, -75, -50, -25]; // abaixo de -100 = mais escuro
+  const color = v => v >= 0 ? "var(--gain)" : steps[v < cuts[0] ? 0 : v < cuts[1] ? 1 : v < cuts[2] ? 2 : v < cuts[3] ? 3 : 4];
+  let h = "<thead><tr><th style='text-align:left'>Posição ↓ · Venda de atletas →</th>" + vendas.map(v => `<th>R$ ${v} mi</th>`).join("") + "</tr></thead><tbody>";
+  pos.forEach(p => {
+    h += `<tr><td class="rowh">${p}º${p >= 17 ? " ⚠" : ""}</td>`;
+    vendas.forEach(v => {
+      const r = calcular(premissas("base", { pos: p, atl: v })).res;
+      const isBase = p === 12 && v === 40;
+      h += `<td class="${isBase ? "base" : ""}" style="background:${color(r)}" data-t="${p}º lugar, R$ ${v} mi em vendas: resultado ${fmt(r)}">${num(r, 0)}</td>`;
+    });
+    h += "</tr>";
+  });
+  const el = document.getElementById("heat");
+  el.innerHTML = h + "</tbody>";
+  el.querySelectorAll("[data-t]").forEach(n => { n.addEventListener("mousemove", e => showTip(e, n.dataset.t)); n.addEventListener("mouseleave", hideTip); });
+  document.getElementById("heatLegend").innerHTML =
+    "Prejuízo: " + [["loss-5", "> 100"], ["loss-4", "75–100"], ["loss-3", "50–75"], ["loss-2", "25–50"], ["loss-1", "0–25"]]
+      .map(([c, l]) => `<i style="background:var(--${c})"></i>${l}`).join(" ") + ` &nbsp; <i style="background:var(--gain)"></i>lucro &nbsp; ⚠ rebaixamento`;
+})();
+</script>
+</body>
+</html>
