@@ -13,6 +13,17 @@ const CENARIOS = {
     soc: 32000, pat: 24, patr: 10, atl: 20, folha: 8.0, ofut: 0.18, base: 16, ga: 72, amo: 12, capex: 10 },
 };
 
+// Forecast de fechamento 2026 (aba Forecast_2026): pessimista / provável / otimista
+const F26 = {
+  pess: { pos: 13, nffu: 10, sau: 0.055, cdb: 2.5, sfix: 0, svit: 0, snv: 0, smm: 0, jogos: 26, pub: 22000, avul: 0.25, tkt: 40, pcap: 17,
+    soc: 28000, pat: 22, patr: 10, atl: 8, outr: 4, folha: 8.5, ofut: 0.22, resc: 4.5, base: 19, ga: 84, amo: 18, fin: -8, capex: 35 },
+  prov: { pos: 13, nffu: 10, sau: 0.065, cdb: 3.0, sfix: 0, svit: 0, snv: 0, smm: 0, jogos: 26, pub: 23500, avul: 0.25, tkt: 45, pcap: 19,
+    soc: 34000, pat: 26, patr: 11, atl: 15, outr: 5, folha: 8.0, ofut: 0.20, resc: 3.0, base: 18, ga: 80, amo: 15, fin: -6, capex: 28 },
+  otim: { pos: 13, nffu: 10, sau: 0.075, cdb: 3.5, sfix: 0, svit: 0, snv: 0, smm: 0, jogos: 26, pub: 24500, avul: 0.25, tkt: 50, pcap: 21,
+    soc: 40000, pat: 30, patr: 12, atl: 25, outr: 6, folha: 7.5, ofut: 0.18, resc: 1.5, base: 17, ga: 76, amo: 12, fin: -4, capex: 20 },
+};
+function premissas26(c) { return Object.assign({}, COMUM, F26[c]); }
+
 function premissas(cen, ajustes = {}) {
   return Object.assign({}, COMUM, CENARIOS[cen], ajustes);
 }
@@ -38,7 +49,8 @@ function calcular(p) {
   r.ofu = r.fol * p.ofut;
   r.bas = -p.base;
   r.cmv = -r.ab * p.cmv;
-  r.cfut = r.fol + r.ofu + r.bas + r.cmv;
+  r.resc = -(p.resc || 0);
+  r.cfut = r.fol + r.ofu + r.resc + r.bas + r.cmv;
   r.ga = -p.ga;
   r.ebitda = r.liq + r.cfut + r.ga;
   r.amo = -p.amo;
@@ -66,4 +78,4 @@ function vendaParaLimite(p, limite) {
   return p.atl + (r.aporte - limite) / (1 - p.taxa);
 }
 
-if (typeof module !== "undefined") module.exports = { COMUM, CENARIOS, premissas, calcular, tetoFolha, vendaParaLimite };
+if (typeof module !== "undefined") module.exports = { COMUM, CENARIOS, F26, premissas26, premissas, calcular, tetoFolha, vendaParaLimite };

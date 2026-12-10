@@ -123,12 +123,12 @@
   <!-- 1. PONTO DE PARTIDA -->
   <section>
     <h2><span class="num">1</span>De onde o clube parte</h2>
-    <p class="sub">Receita bruta e resultado líquido. 2023 e 2024 vêm da demonstração consolidada e auditada; 2025, do balanço divulgado pela imprensa.</p>
+    <p class="sub">Receita bruta e resultado líquido. 2023 e 2024 vêm da demonstração consolidada e auditada; 2025, do balanço divulgado pela imprensa; 2026 é a minha estimativa de fechamento, com a faixa marcada.</p>
     <div class="grid2">
       <div class="card chart">
         <div class="legend-row"><span><i style="background:var(--series-1)"></i>Receita bruta</span><span><i style="background:var(--series-2)"></i>Resultado líquido</span></div>
         <div id="chartHist"></div>
-        <p class="small" style="margin:8px 0 0">R$ milhões. 2025 não auditado.<span class="pill">imprensa</span></p>
+        <p class="small" style="margin:8px 0 0">R$ milhões. 2025 não auditado <span class="pill">imprensa</span> · 2026e = estimativa (barra clara, traço = faixa pessimista–otimista).</p>
       </div>
       <div class="card">
         <ul class="points">
@@ -142,9 +142,33 @@
     </div>
   </section>
 
-  <!-- 2. COMO O ORÇAMENTO É CONSTRUÍDO -->
+
+  <!-- 2. FORECAST 2026 -->
+  <section id="forecast">
+    <h2><span class="num">2</span>Fechamento estimado de 2026</h2>
+    <p class="sub">A demonstração de 2026 só sai em 2027. Enquanto isso, o FP&amp;A trabalha com uma estimativa de fechamento: a mesma lógica do orçamento, alimentada com o que já aconteceu no ano.</p>
+    <div class="grid3" id="f26tiles"></div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card" style="overflow-x:auto"><table id="tab26"></table>
+        <p class="small" style="margin-bottom:0">Faixa entre parênteses: pessimista a otimista. 2025 vem da imprensa; "n.d." = não divulgado.</p></div>
+      <div class="card">
+        <p style="margin-top:0"><b>O que já se sabe de 2026</b></p>
+        <ul class="points small">
+          <li><b>13º lugar e 47 pontos</b>, a melhor campanha na elite em 13 anos, e a vaga na Sul-Americana 2027.</li>
+          <li><b>Copa do Brasil:</b> eliminado pelo Santos na 5ª fase, em maio. <b>Paranaense:</b> caiu na semifinal para o Operário.</li>
+          <li><b>Folha:</b> cerca de R$ 8 mi por mês, a 4ª menor da Série A, segundo levantamento do ge. Não é número oficial.</li>
+          <li><b>Público:</b> cerca de 23,5 mil pagantes por jogo. <b>Patrocínio:</b> a Reals assinou o maior contrato máster da história do clube.</li>
+          <li><b>Mercado:</b> R$ 15 mi pelo Breno Lopes, a contratação mais cara da história, e poucas vendas no ano. O clube recusou ofertas de cerca de R$ 47 mi pelo goleiro Pedro Morisco.</li>
+          <li><b>Troca de técnico:</b> Fernando Seabra foi demitido em 27/10, o que gera custo de rescisão.</li>
+        </ul>
+        <p class="small" style="margin-bottom:0"><b>A maior incerteza é a folha.</b> Dentro do clube, é a primeira linha que eu validaria com o razão contábil.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. COMO O ORÇAMENTO É CONSTRUÍDO -->
   <section>
-    <h2><span class="num">2</span>Como o orçamento é construído</h2>
+    <h2><span class="num">3</span>Como o orçamento é construído</h2>
     <p class="sub">Cada linha sai de um driver operacional que a área de negócio reconhece e pode discutir. Não é um percentual sobre o ano anterior.</p>
     <div class="grid2">
       <div class="card">
@@ -159,6 +183,7 @@
         <ul class="points">
           <li><b>Premissas</b>: cada número tem fonte ou racional, em três cenários.</li>
           <li><b>Histórico</b>: DRE gerencial de 2023 a 2025.</li>
+          <li><b>Forecast 2026</b>: fechamento estimado do ano, em faixa, com a ponte para 2027.</li>
           <li><b>Orçamento</b>: DRE por cenário, com indicadores e necessidade de caixa.</li>
           <li><b>Mensal</b>: sazonalidade (janelas, 13º salário, calendário) e um exemplo de orçado × realizado, com o efeito volume × preço separado.</li>
           <li><b>Sensibilidade</b>: posição × venda de atletas e o efeito de ±10% em cada alavanca.</li>
@@ -170,7 +195,7 @@
 
   <!-- 3. CENÁRIOS -->
   <section>
-    <h2><span class="num">3</span>Três cenários para 2027</h2>
+    <h2><span class="num">4</span>Três cenários para 2027</h2>
     <p class="sub">Base = meio de tabela (12º) e eliminação nos playoffs da Sul-Americana. Otimista = briga por vaga continental, com mais investimento. Pessimista = luta contra a queda.</p>
     <div class="card" style="overflow-x:auto"><table id="tabCen"></table></div>
     <p class="small">Mesmo no cenário otimista o resultado é negativo. Com a estrutura de custos atual e as obrigações do acordo da SAF (recuperação judicial e repasses, cerca de R$ 34 mi por ano), a operação ainda depende de aporte ou de grandes vendas.</p>
@@ -178,7 +203,7 @@
 
   <!-- 4. CASE -->
   <section id="case">
-    <h2><span class="num">4</span>Case 2027: quanto dá para gastar com o elenco?</h2>
+    <h2><span class="num">5</span>Case 2027: quanto dá para gastar com o elenco?</h2>
     <p class="sub">Em 2025 os acionistas aportaram cerca de R$ 68 mi ao longo do ano (dado da imprensa). Suponha que a diretoria peça um orçamento de 2027 em que o aporte não passe desse valor.</p>
     <div class="grid2">
       <div class="card">
@@ -191,7 +216,7 @@
           <hr style="border:0;border-top:1px solid #c9dcd3;margin:14px 0">
           <div>ou: vender atletas no valor de</div>
           <div class="big" id="caseVenda"></div>
-          <div class="small">no ano, contra R$ 40 mi no Base. Dinheiro que não depende só do clube.</div>
+          <div class="small">no ano, contra R$ 40 mi no Base. Dinheiro que não depende só do clube. Referência: o clube recusou cerca de R$ 47 mi pelo goleiro Pedro Morisco, que tem contrato até dez/2027. Janeiro é a última janela para vendê-lo com força de negociação.</div>
         </div>
       </div>
       <div class="card">
@@ -208,7 +233,7 @@
 
   <!-- 5. SIMULADOR -->
   <section id="simulador">
-    <h2><span class="num">5</span>Simulador</h2>
+    <h2><span class="num">6</span>Simulador</h2>
     <p class="sub">Mexa nas alavancas. O cálculo é o mesmo da planilha, com as demais premissas do cenário escolhido.</p>
     <div class="card">
       <div class="scen-btns" id="scenBtns"></div>
@@ -241,7 +266,7 @@
 
   <!-- 6. SENSIBILIDADE -->
   <section>
-    <h2><span class="num">6</span>Sensibilidade: posição × venda de atletas</h2>
+    <h2><span class="num">7</span>Sensibilidade: posição × venda de atletas</h2>
     <p class="sub">Resultado líquido de 2027 (R$ mi), com as outras premissas do cenário Base. A célula marcada é o cenário Base.</p>
     <div class="card" style="overflow-x:auto">
       <table class="heat" id="heat"></table>
@@ -252,7 +277,7 @@
 
   <!-- 7. MÉTODO -->
   <section>
-    <h2><span class="num">7</span>Fontes, premissas e limites</h2>
+    <h2><span class="num">8</span>Fontes, premissas e limites</h2>
     <div class="grid2">
       <div class="card">
         <p style="margin-top:0"><b>Fontes</b></p>
@@ -261,12 +286,14 @@
           <li>Balanço 2025 (imprensa, 30/04/2026): <a href="https://www.umdoisesportes.com.br/coritiba/coritiba-novo-prejuizo-balanco-financeiro-2025/">Um Dois Esportes</a> e <a href="https://www.portaltela.com/esporte/futebol/2026/05/01/coritiba-encerra-2025-no-prejuizo-apesar-de-alto-faturamento/">Portal Tela</a>.</li>
           <li>TV: <a href="https://www.mktesportivo.com/2026/06/ffu-supera-desconfianca-e-mais-que-dobra-valor-dos-direitos-de-transmissao-da-serie-a/">MKT Esportivo</a> e <a href="https://maquinadoesporte.com.br/futebol/como-fica-a-divisao-de-receitas-entre-ffu-e-libra-na-series-a-do-brasileirao-em-2027/">Máquina do Esporte</a> (regra 45/30/25, divisão 85/15, 11 clubes da FFU na Série A 2027).</li>
           <li>Sul-Americana: <a href="https://www.band.com.br/esportes/conmebol-anuncia-aumento-da-premiacao-na-libertadores-e-na-sul-americana-202604071406">premiação Conmebol 2026</a>. Campanha 2026: <a href="https://www.umdoisesportes.com.br/coritiba/coritiba-encerra-melhor-brasileirao-ultimos-13-anos/">13º lugar, 47 pontos</a>.</li>
+          <li>2026: <a href="https://www.bemparana.com.br/noticias/coritiba-e-mirassol-sao-os-times-que-fazem-mais-com-menos-no-brasileirao/">folha estimada pelo ge (Bem Paraná)</a>, <a href="https://www.gazetaesportiva.com/campeonatos/copa-do-brasil/santos-elimina-o-coritiba-e-volta-as-oitavas-de-final-da-copa-do-brasil/">eliminação na Copa do Brasil</a>, <a href="https://www.lance.com.br/futebol-nacional/coritiba-demite-o-tecnico-fernando-seabra.html">demissão do técnico</a>, <a href="https://www.bemparana.com.br/esportes/coritiba/coritiba-recusa-proposta-por-valor-recorde-pelo-goleiro-pedro-morisco/">ofertas por Morisco</a>.</li>
         </ul>
       </div>
       <div class="card">
         <p style="margin-top:0"><b>Limites (o que eu checaria primeiro dentro do clube)</b></p>
         <ul class="points small">
           <li>A demonstração oficial de 2025 não foi localizada em fonte pública; 2025 é número de imprensa. As fontes pareciam divergir (R$ 132,8 mi × R$ 138,9 mi), mas é que uma cita a receita líquida e a outra a bruta.</li>
+          <li>2026 é uma estimativa de fechamento, feita com fatos do ano e premissas, não um número contábil.</li>
           <li>As fatias de TV por posição e por audiência são estimativas próprias. O contrato real da FFU define os valores.</li>
           <li>As obrigações da recuperação judicial entram como valor anual (R$ 34 mi, base 2024), sem cronograma detalhado da dívida.</li>
           <li>O orçado × realizado do 1º trimestre, no Excel, usa números fictícios, marcados como tal.</li>
@@ -286,6 +313,7 @@
 <script>
 const fmt = (v, d = 1) => (v < 0 ? "−" : "") + "R$ " + Math.abs(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + " mi";
 const num = (v, d = 1) => { if (Math.abs(v) < 0.5 * Math.pow(10, -d)) v = 0; return (v < 0 ? "(" : "") + Math.abs(v).toLocaleString("pt-BR", { minimumFractionDigits: d, maximumFractionDigits: d }) + (v < 0 ? ")" : ""); };
+const sg = v => (v < -0.5 ? "−" : "") + Math.abs(v).toLocaleString("pt-BR", { maximumFractionDigits: 0 });
 const pct = v => (v * 100).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + "%";
 const tip = document.getElementById("tip");
 function showTip(e, html) { tip.innerHTML = html; tip.style.opacity = 1; tip.style.left = (e.clientX + 12) + "px"; tip.style.top = (e.clientY - 34) + "px"; }
@@ -301,30 +329,40 @@ document.getElementById("tiles").innerHTML = [
   ["Teto de folha para aporte de R$ 68 mi", fmt(tetoFolha(premissas("base"), 68)) + "/mês", "Base prevê R$ 9,0 mi/mês"],
 ].map(([l, v, n]) => `<div class="tile"><div class="lab">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`).join("");
 
-// Gráfico histórico (barras agrupadas, um eixo)
+// Gráfico histórico (barras agrupadas, um eixo) + 2026 estimado com faixa
 (function () {
-  const anos = ["2023", "2024", "2025*"], rec = [70.6, 91.7, 138.9], res = [34.8, -139.2, -113.9];
-  const W = 560, H = 300, m = { l: 44, r: 10, t: 14, b: 30 };
-  const ymin = -150, ymax = 150, y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
-  const gw = (W - m.l - m.r) / 3, bw = 34, gap = 2;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita bruta e resultado líquido 2023 a 2025">`;
-  for (let v = -150; v <= 150; v += 50) {
-    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#999" : "var(--grid)"}" stroke-width="${v === 0 ? 1 : 1}"/>`;
+  const F = ["pess", "prov", "otim"].map(c => calcular(premissas26(c)));
+  const anos = ["2023", "2024", "2025*", "2026e"];
+  const rec = [70.6, 91.7, 138.9, F[1].bruta], res = [34.8, -139.2, -113.9, F[1].res];
+  const faixa = { rec: [F[0].bruta, F[2].bruta], res: [F[0].res, F[2].res] };
+  const W = 600, H = 310, m = { l: 44, r: 10, t: 14, b: 30 };
+  const ymin = -175, ymax = 250, y = v => m.t + (ymax - v) / (ymax - ymin) * (H - m.t - m.b);
+  const gw = (W - m.l - m.r) / anos.length, bw = 30, gap = 2;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Receita bruta e resultado líquido de 2023 a 2026 estimado">`;
+  for (let v = -150; v <= 250; v += 50) {
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? "#999" : "var(--grid)"}"/>`;
     s += `<text x="${m.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--text-secondary)">${v}</text>`;
   }
   anos.forEach((a, i) => {
-    const cx = m.l + gw * i + gw / 2;
-    [[rec[i], "var(--series-1)", "Receita bruta"], [res[i], "var(--series-2)", "Resultado líquido"]].forEach(([v, c, nm], j) => {
+    const cx = m.l + gw * i + gw / 2, est = a.endsWith("e");
+    [[rec[i], "var(--series-1)", "Receita bruta", faixa.rec], [res[i], "var(--series-2)", "Resultado líquido", faixa.res]].forEach(([v, c, nm, fx], j) => {
       const x = cx - bw - gap / 2 + j * (bw + gap), y0 = y(0), y1 = y(v);
-      const top = Math.min(y0, y1), h = Math.abs(y1 - y0);
-      const r = Math.min(4, h);
-      // barra com cantos arredondados só na ponta de dados
+      const top = Math.min(y0, y1), h = Math.abs(y1 - y0), r = Math.min(4, h);
       const path = v >= 0
         ? `M${x},${y0} V${top + r} Q${x},${top} ${x + r},${top} H${x + bw - r} Q${x + bw},${top} ${x + bw},${top + r} V${y0} Z`
         : `M${x},${y0} V${top + h - r} Q${x},${top + h} ${x + r},${top + h} H${x + bw - r} Q${x + bw},${top + h} ${x + bw},${top + h - r} V${y0} Z`;
-      s += `<path d="${path}" fill="${c}" data-t="${a.replace("*", "")} · ${nm}: ${fmt(v)}"/>`;
-      s += `<rect x="${x - 4}" y="${Math.min(top, y0) - 6}" width="${bw + 8}" height="${h + 12}" fill="transparent" data-t="${a.replace("*", "")} · ${nm}: ${fmt(v)}"/>`;
-      s += `<text x="${x + bw / 2}" y="${v >= 0 ? top - 5 : top + h + 13}" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">${num(v)}</text>`;
+      const t = `${a.replace("*", "")} · ${nm}: ${fmt(v)}` + (est ? ` (faixa ${fmt(fx[0], 0)} a ${fmt(fx[1], 0)})` : "");
+      s += `<path d="${path}" fill="${c}" ${est ? 'fill-opacity="0.45" stroke="' + c + '" stroke-width="1.5" stroke-dasharray="3 2"' : ""}/>`;
+      let lab = v >= 0 ? top - 5 : top + h + 13;
+      if (est) {
+        const xa = x + bw / 2, ya = y(fx[0]), yb = y(fx[1]);
+        s += `<line x1="${xa}" x2="${xa}" y1="${ya}" y2="${yb}" stroke="var(--text-primary)" stroke-width="1.5"/>`;
+        s += `<line x1="${xa - 6}" x2="${xa + 6}" y1="${ya}" y2="${ya}" stroke="var(--text-primary)" stroke-width="1.5"/>`;
+        s += `<line x1="${xa - 6}" x2="${xa + 6}" y1="${yb}" y2="${yb}" stroke="var(--text-primary)" stroke-width="1.5"/>`;
+        lab = v >= 0 ? Math.min(top, ya, yb) - 5 : Math.max(top + h, ya, yb) + 13;
+      }
+      s += `<rect x="${x - 4}" y="${top - 6}" width="${bw + 8}" height="${h + 12}" fill="transparent" data-t="${t}"/>`;
+      s += `<text x="${x + bw / 2}" y="${lab}" text-anchor="middle" font-size="11.5" fill="var(--text-primary)">${num(v)}</text>`;
     });
     s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" font-size="12.5" fill="var(--text-secondary)">${a}</text>`;
   });
@@ -332,6 +370,37 @@ document.getElementById("tiles").innerHTML = [
   const el = document.getElementById("chartHist");
   el.innerHTML = s;
   el.querySelectorAll("[data-t]").forEach(n => { n.addEventListener("mousemove", e => showTip(e, n.dataset.t)); n.addEventListener("mouseleave", hideTip); });
+})();
+
+// Forecast 2026: tiles e tabela 2025 -> 2026e -> 2027
+(function () {
+  const F = ["pess", "prov", "otim"].map(c => calcular(premissas26(c)));
+  const fx = (k, d = 0) => `${fmt(F[1][k], d)}`;
+  const rg = (k) => { const a = F[0][k], b = F[2][k]; return `faixa ${sg(Math.min(a, b))} a ${sg(Math.max(a, b))}`; };
+  document.getElementById("f26tiles").innerHTML = [
+    ["Receita bruta 2026 (provável)", fx("bruta"), rg("bruta") + " · 2025: R$ 139 mi"],
+    ["Resultado líquido 2026 (provável)", fx("res"), rg("res") + " · 2025: −R$ 114 mi"],
+    ["Aporte necessário 2026 (provável)", fx("aporte"), rg("aporte")],
+  ].map(([l, v, n]) => `<div class="tile"><div class="lab">${l}</div><div class="val">${v}</div><div class="note">${n}</div></div>`).join("");
+  const real25 = { tv: 13.5, soc: 26.2, pat: 19.1, atl: 41.4, bruta: 138.9, ga: -81.3, res: -113.9 };
+  const rows = [
+    ["Direitos de TV", "tv"], ["Sócio-torcedor", "soc"], ["Patrocínios", "pat"], ["Bilheteria + bares", r => r.bil + r.ab, null],
+    ["Copas", r => r.cdb + r.sula, null], ["Venda de atletas", "atl"], ["Receita bruta", "bruta", "strong sep"],
+    ["Folha + custos do elenco", r => r.fol + r.ofu + r.resc, null], ["Despesas gerais e adm.", "ga"],
+    ["EBITDA", "ebitda", "strong"], ["Resultado líquido", "res", "strong sep"],
+  ];
+  const B27 = calcular(premissas("base"));
+  const val = (r, k) => typeof k === "function" ? k(r) : r[k];
+  let h = "<thead><tr><th>R$ milhões</th><th>2025*</th><th>2026e provável</th><th>2027 Base</th></tr></thead><tbody>";
+  rows.forEach(([lab, k, cls]) => {
+    const r25 = typeof k === "string" && k in real25 ? num(real25[k]) : "n.d.";
+    const v26 = val(F[1], k), lo = val(F[0], k), hi = val(F[2], k);
+    const span = Math.abs(hi - lo) > 0.5 ? ` <span class="small">(${sg(Math.min(lo, hi))} a ${sg(Math.max(lo, hi))})</span>` : "";
+    const v27 = val(B27, k);
+    const c = x => (x < 0 ? "neg" : "");
+    h += `<tr class="${cls || ""}"><td>${lab}</td><td>${r25}</td><td class="${c(v26)}">${num(v26)}${span}</td><td class="${c(v27)}">${num(v27)}</td></tr>`;
+  });
+  document.getElementById("tab26").innerHTML = h + "</tbody>";
 })();
 
 // Tabela de cenários
